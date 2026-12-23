@@ -59,6 +59,8 @@ finds a new kind of bug.
   `watching-pr-for-codex` skill does the same job as the epic skill's watcher; use either.
 - **Merge:** the user merges. Stop when Codex's review of the head commit has no findings and CI is green, say the PR
   is ready, and wait; move the ticket to Done only after the user merges.
+- **Planning:** (read by `planning-an-epic`) issue types Epic and Task; assignee `712020:84043f7b-71f8-4ef0-ab03-e80282d222e9`; new tickets
+  go to 21 To Do; roadmap: none; designs: none.
 - **Standing rules:**
   - Auth and the operator service consume this gem through a `git:` source; a change lands here first, then each
     service bumps its lock in its own PR and restarts its server.

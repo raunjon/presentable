@@ -44,3 +44,25 @@ Services reference it by git (`branch: "master"`). For local development, a serv
 
 - Jira project for this gem is `GEM`.
 - **When a Jira ticket is shared, read and follow `docs/instructions.md` first** (worktree question, branch naming, PR).
+
+## Epic facts
+
+Read by the user-level `running-an-epic` skill. Keep it current: add a line to **Extra checks** whenever a review
+finds a new kind of bug.
+
+- **Repo / base:** `raunjon/presentable`, PRs into `develop` (branch from an up-to-date `origin/develop`). Branches and PR titles
+  follow `docs/instructions.md`: `<prefix>/<KEY>-<n>-<kebab-summary>`, ticket key in the title.
+- **Jira:** site thirtyplus.atlassian.net, project GEM, cloudId `c6a796dc-db97-4a03-ac19-dd59d3104970`; transitions 11 Idea, 21 To Do, 31 In Progress, 41 Testing, 51 Done.
+- **Verify:** `bundle exec rake test`. No linter in this repo.
+- **Review:** Codex, by `@codex review` on the PR (it also reviews a PR by itself when it opens). This repo's
+  `watching-pr-for-codex` skill does the same job as the epic skill's watcher; use either.
+- **Merge:** the user merges. Stop when Codex's review of the head commit has no findings and CI is green, say the PR
+  is ready, and wait; move the ticket to Done only after the user merges.
+- **Standing rules:**
+  - Auth and the operator service consume this gem through a `git:` source; a change lands here first, then each
+    service bumps its lock in its own PR and restarts its server.
+- **Extra checks:**
+  - **Both consumers still work:** run the auth and operator suites against the local checkout
+    (`bundle config set --local local.presentable <path>`) before the PR.
+  - **The response and error envelopes** (`?fields=`, `?includes=`, pagination, error shapes) stay compatible, or the PR
+    names the service and gateway changes that follow.

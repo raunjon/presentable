@@ -50,7 +50,8 @@ Services reference it by git (`branch: "master"`). For local development, a serv
 Read by the user-level `running-an-epic` skill. Keep it current: add a line to **Extra checks** whenever a review
 finds a new kind of bug.
 
-- **Repo / base:** `raunjon/presentable`, PRs into `develop` (branch from an up-to-date `origin/develop`). Branches and PR titles
+- **Repo / base:** `raunjon/presentable`, PRs into `master` (branch from an up-to-date `origin/master`;
+  `docs/instructions.md` steps 2 and 4, and consumers track `master`). Branches and PR titles
   follow `docs/instructions.md`: `<prefix>/<KEY>-<n>-<kebab-summary>`, ticket key in the title.
 - **Jira:** site thirtyplus.atlassian.net, project GEM, cloudId `c6a796dc-db97-4a03-ac19-dd59d3104970`; transitions 11 Idea, 21 To Do, 31 In Progress, 41 Testing, 51 Done.
 - **Verify:** `bundle exec rake test`. No linter in this repo.
